@@ -22,6 +22,7 @@
   {%block customjs%}
   <script>
     // Confirmation message after paying
+    //should be a flash message
     const paidRef = getParam("paid");
     if (paidRef) {
       const alertBox = document.getElementById("paid-alert");
@@ -62,11 +63,11 @@
 
       document.getElementById("holiday-bookings").innerHTML = holidays.length
         ? holidays.map(bookingCard).join("")
-        : '<div class="message"><p>You have not booked a holiday yet.</p><a href="index.html" class="btn btn-gold">Find a holiday</a></div>';
+        : '<div class="message"><p>You have not booked a holiday yet.</p><!--<a href="index.html" class="btn btn-gold">Find a holiday</a>--></div>';
 
       document.getElementById("car-bookings").innerHTML = cars.length
         ? cars.map(bookingCard).join("")
-        : '<div class="message"><p>You have not booked a car yet.</p><a href="car-rentals.html" class="btn btn-gold">Find a car</a></div>';
+        : '<div class="message"><p>You have not booked a car yet.</p><!--<a href="car-rentals.html" class="btn btn-gold">Find a car</a>--></div>';
     }
 
     // Cancel a booking
