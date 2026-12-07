@@ -1,42 +1,68 @@
 {%extends 'index.html'%}
-{%block title%}{{location|title}}{%endblock%}
+{%block title%}{{location.name|title}}{%endblock%}
 
 {%block main%}
+
   <main class="section">
     <div class="container">
       <!-- Back button (and Book button when coming from search results) -->
       <div class="page-actions">
         <a href="{{url_for('home_page')}}" class="btn btn-outline" id="back-btn">&larr; Back</a>
-        <a href="payment.html" class="btn btn-gold" id="book-btn" hidden>Book this holiday</a>
       </div>
 
       <div class="detail-head">
-        <h1 id="name">{{location|title}}</h1>
-        <p class="location"><span class="pin">&#9679;</span> <span id="location"></span></p>
+        <h1 id="name">{{location.name|title}}</h1>
+        <p class="location"><span class="pin">&#9679;</span> <span id="location"></span>{{location.location}}</p>
       </div>
 
       <!-- Two big photos -->
       <div class="photos">
-        <img id="photo-1" src="/static/images/holidays/{{location}}-1.jpg" alt="{{location}}">
-        <img id="photo-2" src="/static/images/holidays/{{location}}-2.jpg" alt="{{location}}">
+        <img id="photo-1" src="/static/{{location.image1}}" alt="{{location.name}}">
+        <img id="photo-2" src="/static/{{location.image2}}" alt="{{location.name}}">
       </div>
 
       <div class="detail-layout">
         <div>
           <h2>About</h2>
-          <p id="about"></p>
+          <p id="about">{{details.about}}</p>
 
           <h2>Things to do</h2>
-          <ul id="todo"></ul>
+          <ul id="todo">
+            {%for todo in details.todo%}
+            <li>{{todo}}</li>
+            {%endfor%}
+          </ul>
         </div>
 
         <aside class="info-box">
           <h2>Holiday details</h2>
-          <dl class="info-list" id="details"></dl>
+          <dl class="info-list" id="details">
+            <div>
+              <dt>Type</dt>
+              <dd>{{location.holiday_type}}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{{location.location}}</dd>
+            </div>
+            <div>
+              <dt>Where you'll stay</dt>
+              <dd>{{details.stay}}</dd>
+            </div>
+            <div>
+              <dt>Best Time to Visit</dt>
+              <dd>{{details.time_to_travel}}</dd>
+            </div>
+            <div>
+              <dt>Getting There</dt>
+              <dd>{{details.direction}}</dd>
+            </div>
+          </dl>
         </aside>
       </div>
     </div>
   </main>
+
 {%endblock%}
  
   {%block cutomjs%}

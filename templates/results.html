@@ -1,52 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Getaway | Search results</title>
-  <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body id="top">
+{%extends 'index.html'%}
+{%block title%}Search Result{%endblock%}
 
-  <header class="navbar">
-    <div class="container">
-      <a href="index.html" class="logo">Get<span>away</span></a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html" class="active">Holidays</a></li>
-          <li><a href="car-rentals.html">Car Rentals</a></li>
-          <li><a href="bookings.html">Bookings</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
+{%block main%}
   <main class="section">
     <div class="container">
       <div class="results-head">
         <div>
-          <h1 id="results-title">Holidays</h1>
+          <h1 id="results-title">{{results|count}} Holidays found in {{destination}}</h1>
           <p id="results-info"></p>
         </div>
-        <a href="index.html" class="btn btn-outline">New search</a>
+        <a href="{{url_for('home_page')}}" class="btn btn-outline">New search</a>
       </div>
 
       <!-- Results: image, name and cost per night -->
-      <div class="grid grid-3" id="results"></div>
+      
+      <div class="grid grid-3" id="results">
+        {%for result in results%}
+        <a class="card" href="{{url_for('holiday_details',name=result.name)}}">
+          <img src="/static/{{result.image1}}" alt="{{result.name}}">
+          <div class="card-body">
+            <h3>{{result.name}}</h3>
+            {%for price in result.ideadets%}
+            <p class="price">£{{price.price}} <small>per night</small></p>
+            {%endfor%}
+          </div>
+        </a>
+        {%endfor%}
+      </div>
+      
     </div>
   </main>
+{%endblock%}
 
-  <footer class="footer">
-    <div class="container">
-      <span>&copy; 2026 Getaway</span>
-      <span>Photos from Wikimedia Commons</span>
-    </div>
-  </footer>
-
-  <a href="#top" class="to-top" id="to-top" aria-label="Back to top" hidden>&uarr;</a>
-
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+{%block customjs%}
   <script>
     const destination = getParam("destination").trim();
     const date = getParam("date");
@@ -78,17 +64,17 @@
     }
 
     // Each result links to the holiday details page (with a Book button).
-    const searchInfo = new URLSearchParams({ destination: destination, date: date, adults: adults, children: children });
-    found.forEach(function (holiday) {
-      results.innerHTML += `
-        <a class="card" href="holiday.html?id=${holiday.id}&from=search&${searchInfo}">
-          <img src="${holidayImage(holiday)}" alt="${holiday.name}">
-          <div class="card-body">
-            <h3>${holiday.name}</h3>
-            <p class="price">${money(holiday.price)} <small>per night</small></p>
-          </div>
-        </a>`;
-    });
+    // const searchInfo = new URLSearchParams({ destination: destination, date: date, adults: adults, children: children });
+    // found.forEach(function (holiday) {
+    //   results.innerHTML += `
+    //     <a class="card" href="holiday.html?id=${holiday.id}&from=search&${searchInfo}">
+    //       <img src="${holidayImage(holiday)}" alt="${holiday.name}">
+    //       <div class="card-body">
+    //         <h3>${holiday.name}</h3>
+    //         <p class="price">${money(holiday.price)} <small>per night</small></p>
+    //       </div>
+    //     </a>`;
+    // });
   </script>
-</body>
-</html>
+{%endblock%}
+
