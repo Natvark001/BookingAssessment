@@ -380,6 +380,12 @@ location=[
     db.session.commit()
     print(db.session.get(Location,1))
 
+    total=HolidayDetails.query.filter(
+    HolidayDetails.details_id > 44
+    ).delete(synchronize_session=False)
+    db.session.commit()
+    print(f"{total} record deleted")
+
 
     <!------New Record Holiday Details---->
      # Aso Rock

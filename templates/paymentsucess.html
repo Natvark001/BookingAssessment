@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getaway | Success {{booking}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body id="top">
+
+  <!-- Navigation bar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Get<span>away</span></a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Payment Successful -->
+    <section class="section">
+      <div class="container">
+        <div class="page-actions">
+        <a href="{{url_for('home_page')}}" class="btn btn-outline" id="back-btn">&larr; Back</a>
+      </div>
+        <div class="section-title" style="text-align: center;">
+          <h2>Payment Success</h2>
+        </div>
+        <div class="grid grid-2" id="ideas">
+            <img src="/static//images/paymentsuccessful.png" alt="#">
+        </div>
+        <div>
+            <p>You're going on holiday!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- Footer Area -->
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; 2026 Getaway</span>
+      <span>Nathaniel Oshoba</span>
+    </div>
+  </footer>
+
+
+  <script src="/static/js/data.js"></script>
+  <script src="/static/js/main.js"></script>
+
+  {%block cutomjs%}
+  <script>
+  
+  </script>
+  {%endblock%}
+</body>
+</html>
